@@ -1,0 +1,786 @@
+
+/* ---------- 1. Cores (mude aqui para trocar o visual) ---------- */
+:root {
+  --papel: #f2f6fb;
+  --linha: #d3deec;
+  --tinta: #1c2b4a;
+  --marca-texto: #ffe45e;
+  --caneta: #e5484d;
+  --branco: #ffffff;
+  --marrom: #3b2a24;
+  --dourado: #b98d3c;
+}
+
+/* ---------- 2. Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Mantém o espaço da barra de rolagem, para a página não "pular" */
+html {
+  scrollbar-gutter: stable;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: "Karla", sans-serif;
+  color: var(--tinta);
+  line-height: 1.6;
+  background-color: var(--papel);
+  /* Papel quadriculado */
+  background-image:
+    linear-gradient(var(--linha) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+/* ---------- 3. Topo e nome da loja ---------- */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 5vw;
+  background: var(--papel);
+  border-bottom: 2px solid var(--tinta);
+}
+
+.topo nav {
+  display: flex;
+  gap: 20px;
+}
+
+.topo nav a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.topo nav a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--caneta);
+  text-underline-offset: 4px;
+}
+
+/* Nome desenhado: "Manuela" em serifa, "ENCANTO" em dourado e pincel colorido embaixo */
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logo-nome {
+  position: relative;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--marrom);
+}
+
+.logo-brilho {
+  position: absolute;
+  top: -0.05em;
+  right: -0.5em;
+  width: 0.42em;
+  height: 0.42em;
+  fill: var(--dourado);
+}
+
+.logo-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--dourado);
+}
+
+.logo-sub::before,
+.logo-sub::after {
+  content: "";
+  width: 16px;
+  height: 1px;
+  background: var(--dourado);
+}
+
+.logo-pincel {
+  width: 100%;
+  height: 5px;
+  margin-top: 7px;
+  border-radius: 50% / 100%;
+  background: linear-gradient(90deg, #ee7a6a, #f5b894, #c3a2ea, #7fd1bf);
+  opacity: 0.9;
+}
+
+/* ---------- 4. Destaque inicial (hero) ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px;
+  max-width: 1100px;
+  padding: 72px 5vw 40px;
+}
+
+.hero h1 {
+  display: inline;
+  font-size: clamp(2.2rem, 7vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  /* Efeito de marca-texto atrás do título */
+  background: linear-gradient(transparent 62%, var(--marca-texto) 62%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hero p {
+  max-width: 52ch;
+  margin-top: 22px;
+  font-size: 1.1rem;
+}
+
+.hero-logo {
+  width: clamp(220px, 28vw, 340px);
+  height: auto;
+}
+
+/* ---------- 5. Lista de produtos ---------- */
+.produtos {
+  padding: 24px 5vw 72px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.filtro {
+  padding: 8px 18px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filtro:hover {
+  background: var(--marca-texto);
+}
+
+.filtro[aria-pressed="true"] {
+  color: var(--branco);
+  background: var(--tinta);
+}
+
+.filtro:focus-visible,
+.produto:focus-visible,
+.voltar:focus-visible {
+  outline: 3px solid var(--caneta);
+  outline-offset: 3px;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+/* Cartão de produto (é um link para a página do produto) */
+.produto {
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--tinta);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.produto:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--tinta);
+}
+
+.produto .imagem {
+  height: 150px;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.produto .info {
+  padding: 16px;
+}
+
+.produto h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.produto .descricao {
+  margin: 6px 0 10px;
+  font-size: 0.95rem;
+}
+
+.produto .preco {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.produto .chamar {
+  font-weight: 700;
+  color: var(--caneta);
+}
+
+/* ---------- 6. Área da foto (cartão, galeria e miniaturas) ---------- */
+/* O emoji aparece de reserva. Se existir a foto, ela cobre o emoji. */
+.foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 3.2rem;
+}
+
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 7. Página do produto ---------- */
+.pagina {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 5vw 56px;
+}
+
+.voltar {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+}
+
+.voltar:hover {
+  background: var(--marca-texto);
+}
+
+.produto-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* Galeria: fotos que passam de lado, com bolinhas */
+.carrossel {
+  position: relative;
+  overflow: hidden;
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--tinta);
+}
+
+.slides {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slides::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+.slide .foto {
+  width: 100%;
+  aspect-ratio: var(--proporcao, 1);
+  max-height: 75vh;
+  font-size: 5rem;
+}
+
+.slide img {
+  object-fit: contain;
+}
+
+.seta {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--tinta);
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.seta:hover {
+  background: var(--marca-texto);
+}
+
+.anterior {
+  left: 10px;
+}
+
+.proxima {
+  right: 10px;
+}
+
+.bolinhas {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 0 4px;
+}
+
+.bolinha {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.bolinha[aria-current="true"] {
+  background: var(--tinta);
+}
+
+/* Miniaturas (só aparecem no computador) */
+.miniaturas {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 4px;
+  overflow-x: auto;
+}
+
+.miniatura {
+  flex: 0 0 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.miniatura[aria-current="true"] {
+  outline: 3px solid var(--caneta);
+  outline-offset: 2px;
+}
+
+.miniatura .foto {
+  width: 100%;
+  height: 100%;
+  font-size: 1.6rem;
+}
+
+/* Informações do produto */
+.produto-categoria {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.produto-titulo {
+  margin: 2px 0 8px;
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.produto-preco {
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--caneta);
+}
+
+.produto-descricao {
+  margin-bottom: 18px;
+}
+
+.secao-titulo {
+  margin-bottom: 8px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* O que está incluso */
+.incluso {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+}
+
+.incluso ul {
+  padding: 0;
+  list-style: none;
+}
+
+.incluso li {
+  position: relative;
+  margin-bottom: 4px;
+  padding-left: 1.5em;
+  font-size: 0.95rem;
+}
+
+.incluso li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--caneta);
+}
+
+/* Cada kit na caixa "o que vem em cada kit" */
+.kit + .kit {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--linha);
+}
+
+.kit h3 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.kit small {
+  font-family: "Karla", sans-serif;
+  font-weight: 500;
+}
+
+/* Opções (tamanho, quantidade...) */
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px;
+  font: inherit;
+  line-height: 1.25;
+  color: var(--tinta);
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.opcao-nome {
+  font-weight: 700;
+}
+
+.opcao-detalhe {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.opcao-extra {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.opcao-tag {
+  margin-top: 4px;
+  padding: 1px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--marca-texto);
+  border-radius: 999px;
+}
+
+.opcao:hover {
+  background: var(--marca-texto);
+}
+
+.opcao[aria-pressed="true"] {
+  color: var(--branco);
+  background: var(--tinta);
+}
+
+.opcao[aria-pressed="true"] .opcao-nome::before {
+  content: "✓ ";
+}
+
+.opcao:focus-visible,
+.campo input:focus-visible,
+.botao-pedido:focus-visible {
+  outline: 3px solid var(--caneta);
+  outline-offset: 2px;
+}
+
+/* Pergunta extra (nome ou logo) */
+.campo {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.campo input {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--tinta);
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+}
+
+.campo small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Caixinha de marcar (ex.: "Quero incluir também cadernos") */
+.marcar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.marcar input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--tinta);
+}
+
+.marcar input:focus-visible {
+  outline: 3px solid var(--caneta);
+  outline-offset: 2px;
+}
+
+/* Botão de pedido */
+.nota {
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.aviso {
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--caneta);
+}
+
+.botao-pedido {
+  display: block;
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: var(--branco);
+  background: var(--caneta);
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+}
+
+.botao-pedido:hover {
+  background: var(--tinta);
+}
+
+/* ---------- 8. Rodapé ---------- */
+.rodape {
+  padding: 32px 5vw;
+  color: var(--branco);
+  background: var(--tinta);
+}
+
+.botao-whatsapp {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 24px;
+  font-weight: 700;
+  color: var(--tinta);
+  text-decoration: none;
+  background: var(--marca-texto);
+  border: 2px solid var(--branco);
+  border-radius: 999px;
+}
+
+.botao-whatsapp:hover {
+  background: var(--branco);
+}
+
+/* ---------- 9. Abertura (logo grande que voa até o topo) ---------- */
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  touch-action: none;
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(var(--linha) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.abertura-logo {
+  position: fixed;
+  z-index: 1001;
+  opacity: 0;
+  touch-action: none;
+}
+
+/* Enquanto a abertura roda, a logo do topo fica escondida (a de verdade chega voando) */
+.abrindo .hero-logo {
+  visibility: hidden;
+  animation: mostrar 0s 8s forwards;
+}
+
+/* Segurança: se o JavaScript falhar, a abertura some sozinha depois de 8 segundos */
+.abertura,
+.abertura-logo {
+  animation: sumir 0.5s 8s forwards;
+}
+
+@keyframes mostrar {
+  to { visibility: visible; }
+}
+
+@keyframes sumir {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* ---------- 10. Telas grandes (computador) ---------- */
+@media (min-width: 820px) {
+  .produto-grade {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .galeria {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+/* ---------- 11. Celular ---------- */
+@media (max-width: 819px) {
+  .miniaturas {
+    display: none;
+  }
+
+  /* Botão de pedido sempre à vista, embaixo da tela */
+  .barra-pedido {
+    position: sticky;
+    bottom: 0;
+    margin: 0 -5vw;
+    padding: 12px 5vw;
+    background: var(--papel);
+    border-top: 2px solid var(--tinta);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    grid-template-columns: 1fr 104px;
+    align-items: start;
+    gap: 12px;
+    padding-top: 44px;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-logo {
+    width: 104px;
+  }
+}
+
+/* ---------- 12. Catálogo de temas (só nas etiquetas) ---------- */
+.galeria:has(img[src*="catalogo-etiquetas"]) {
+  position: static;
+}
+
+.galeria img[src*="catalogo-etiquetas"] {
+  cursor: zoom-in;
+}
+
+.carrossel:has(img[src*="catalogo-etiquetas"]) .foto {
+  max-height: none;
+  background: #fff !important;
+}
+
+.ampliado {
+  width: min(96vw, 1100px);
+  max-width: none;
+  max-height: 94vh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 2px solid var(--tinta);
+  border-radius: 10px;
+  cursor: zoom-out;
+}
+
+.ampliado::backdrop {
+  background: rgba(28, 43, 74, 0.8);
+}
+
+.ampliado img {
+  display: block;
+  width: 100%;
+}

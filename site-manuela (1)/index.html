@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="abrindo">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manuela Encanto</title>
+
+  <!-- Fontes do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Karla:wght@400;500;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos (CSS) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Abertura: a logo aparece grande e depois voa até o lugar dela no topo -->
+  <div class="abertura" id="abertura" aria-hidden="true"></div>
+  <img class="abertura-logo" id="abertura-logo" alt="" aria-hidden="true">
+
+  <!-- Topo -->
+  <header class="topo">
+    <a class="logo" href="#" aria-label="Manuela Encanto">
+      <span class="logo-nome" aria-hidden="true">Manuela<svg class="logo-brilho" viewBox="0 0 24 24"><path d="M12 1C12.7 8 16 11.3 23 12C16 12.7 12.7 16 12 23C11.3 16 8 12.7 1 12C8 11.3 11.3 8 12 1Z"/></svg></span>
+      <span class="logo-sub" aria-hidden="true">Encanto</span>
+      <span class="logo-pincel" aria-hidden="true"></span>
+    </a>
+    <nav>
+      <a href="#produtos">Produtos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- TELA 1: lista de produtos -->
+    <div id="vista-lista">
+
+      <section class="hero">
+        <div class="hero-texto">
+          <h1 id="hero-titulo"></h1>
+          <p id="hero-texto"></p>
+        </div>
+        <!-- Logo -->
+        <img class="hero-logo" alt="Logo Lá em Manu" src="imagens/logo.png">
+      </section>
+
+      <section id="produtos" class="produtos">
+        <div class="filtros" id="filtros" aria-label="Filtrar por categoria"></div>
+        <div class="grade" id="grade"></div>
+      </section>
+
+    </div>
+
+    <!-- TELA 2: página do produto (montada pelo JavaScript ao clicar num produto) -->
+    <div id="vista-produto" hidden></div>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="contato" class="rodape">
+    <p>Quer encomendar?</p>
+    <a id="whatsapp-rodape" class="botao-whatsapp" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </footer>
+
+  <!-- Catálogo: produtos, preços, fotos e WhatsApp -->
+  <script src="js/catalogo.js"></script>
+
+  <!-- Comportamento (JavaScript) -->
+  <script src="js/script.js"></script>
+
+  <!-- Ampliar o catálogo de etiquetas -->
+  <script src="js/ampliar.js"></script>
+
+</body>
+</html>
